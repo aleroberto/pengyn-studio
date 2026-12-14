@@ -1,10 +1,175 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pengyn Studio — coleções para seu negócio</title><meta name="description" content="Coleções de imagens prontas para o seu negócio. Escolha seu nicho e confira os pacotes."><link rel="stylesheet" href="catalog.css?v=1"><script defer src="catalog-data.js?v=1"></script><script defer src="catalog.js?v=manual-1"></script></head><body>
-<a class="skip" href="#catalogo">Ir para as coleções</a><header><div class="wrap nav"><a class="brand" href="#">pengyn<span>studio</span></a><nav><a href="#catalogo">Coleções</a><a href="#estrategia">Como funciona</a><a href="#faq">Dúvidas</a></nav><a class="button" href="#catalogo">Escolher meu pacote</a></div></header>
-<main><section class="wrap hero"><div><p class="eyebrow">CONTEÚDO VISUAL PARA SEU NEGÓCIO</p><h1>Seu próximo post começa com <span class="typing" aria-hidden="true">uma boa imagem.</span><span class="sr-only">uma boa imagem.</span></h1><p class="lead">Coleções de imagens prontas, com uma sequência pensada para dar variedade e consistência ao seu feed.</p><a class="button" href="#catalogo">Explorar as coleções ↗</a><p class="muted">3, 6 ou 12 imagens · formato vertical para o feed</p></div><aside class="visual"><div class="profile"><b class="avatar">p</b><div><strong>Seu feed, com direção.</strong><small>Uma coleção. Diferentes momentos.</small></div></div><div class="mood-grid" aria-hidden="true"><div>atrair</div><div>inspirar</div><div>conectar</div><div>cuidar</div><div>valorizar</div><div>convidar</div></div><p>Ilustração da sequência visual. Confira as fotos na coleção.</p></aside></section>
-<section class="wrap section" id="catalogo"><p class="eyebrow">ENCONTRE SUA COLEÇÃO</p><h2>Qual é o universo do seu negócio?</h2><p class="lead">Escolha uma categoria para conhecer a direção visual e os pacotes.</p><div id="categories" class="categories" role="group" aria-label="Macro nichos"></div><article class="collection"><div><p id="collection-code" class="eyebrow"></p><h3 id="collection-name"></h3><p id="collection-description"></p><p id="collection-compatibility" class="muted"></p><div id="palette" class="palette"></div><p id="collection-status" class="status"></p></div><div><div id="preview-grid" class="preview-grid"></div><p id="preview-note" class="muted"></p></div></article>
-<div class="plans" role="group" aria-label="Pacotes"><button class="plan" data-quantity="3" aria-pressed="false"><span>ESSENCIAL</span><strong>3 imagens</strong><p>Uma seleção para começar.</p><b>R$ 9,90</b></button><button class="plan" data-quantity="6" aria-pressed="false"><span>PRESENÇA</span><strong>6 imagens</strong><p>Mais variedade para publicar.</p><b>R$ 14,90</b></button><button class="plan selected" data-quantity="12" aria-pressed="true"><span>ESTRATÉGIA</span><strong>12 imagens</strong><p>A sequência visual completa.</p><b>R$ 19,90</b></button></div>
-<div class="callout"><div><h3>Seu nicho ainda não aparece aqui?</h3><p>Informe a categoria e o segmento que você procura.</p></div><button id="custom-request" class="button secondary">Solicitar outro nicho</button></div>
-<section id="pedido" class="order"><div><p class="eyebrow">SEU PACOTE</p><h2>Confira sua escolha.</h2><div id="order-summary" class="summary" aria-live="polite"></div><p id="delivery-description" class="muted"></p></div><form id="catalog-order-form"><fieldset><legend class="sr-only">Tipo de pedido</legend><label class="inline"><input type="radio" name="mode" value="catalog" checked> Coleção selecionada</label><label class="inline"><input type="radio" name="mode" value="custom"> Nicho fora do catálogo</label></fieldset><div id="custom-fields" hidden><label for="macro">Categoria / macro nicho</label><input id="macro" maxlength="100" placeholder="Ex.: alimentação"><label for="micro">Segmento / micro nicho</label><input id="micro" maxlength="100" placeholder="Ex.: confeitaria artesanal"><label for="details">Quais temas você procura?</label><textarea id="details" rows="3" maxlength="1500" placeholder="Descreva os elementos que gostaria de ver nas imagens."></textarea></div><label for="client-name">Seu nome</label><input id="client-name" autocomplete="name" maxlength="100" required><label for="delivery-channel">Como prefere receber?</label><select id="delivery-channel"><option value="email">E-mail</option><option value="whatsapp">WhatsApp</option></select><div id="email-field"><label for="client-email">Seu e-mail</label><input id="client-email" type="email" autocomplete="email" maxlength="254" required></div><div id="phone-field" hidden><label for="client-phone">WhatsApp com DDD</label><input id="client-phone" type="tel" autocomplete="tel" maxlength="22" placeholder="(11) 99999-9999"><small>Você receberá o link manualmente neste número.</small></div><label for="payer">Nome do titular da conta que fará o Pix</label><input id="payer" maxlength="100" required><label class="honeypot" aria-hidden="true">Deixe vazio<input id="website" tabindex="-1" autocomplete="off"></label><label class="inline terms"><input id="accept" type="checkbox" required><span>Conferi o pacote e concordo com os <a href="legal/catalog-terms.html" target="_blank" rel="noopener">termos da compra</a>.</span></label><button id="order-submit" class="button" type="submit">Registrar pedido e ver Pix</button><p id="order-feedback" class="muted" role="status" aria-live="polite"></p></form></section><section id="manual-payment" class="payment-panel" hidden><p class="eyebrow">PEDIDO RECEBIDO</p><h2>Agora, faça o Pix.</h2><p id="payment-order-id"></p><p id="payment-amount"></p><img id="pix-qr" alt="QR Code para pagamento Pix" hidden><label for="pix-code">Pix copia e cola</label><textarea id="pix-code" readonly rows="4"></textarea><button id="copy-pix" type="button" class="button">Copiar código Pix</button><p id="copy-feedback" role="status"></p><p>Confira o valor e o destinatário no aplicativo do seu banco antes de confirmar.</p><p id="payment-notice"></p><p id="confirmation-notice" class="muted"></p><p class="muted">O pedido aguarda conferência manual. Esta página não confirma automaticamente o pagamento.</p></section></section>
-<section id="estrategia" class="section strategy"><div class="wrap"><p class="eyebrow">PACOTE ESTRATÉGIA</p><h2>Do primeiro olhar ao próximo contato.</h2><p class="lead">Doze imagens com funções diferentes para apoiar suas publicações.</p><div class="strategy-grid"><article><span>01–03</span><h3>Chamar atenção</h3><p>Apresentar o universo do negócio, despertar interesse e mostrar cuidado.</p></article><article><span>04–06</span><h3>Valorizar os detalhes</h3><p>Inspirar combinações e destacar preparação, texturas e acabamento.</p></article><article><span>07–09</span><h3>Criar conexão</h3><p>Aproximar o conteúdo das experiências e da rotina do público.</p></article><article><span>10–12</span><h3>Convidar a conhecer</h3><p>Reforçar atenção e criar espaço para uma chamada ao contato na legenda.</p></article></div><p class="muted">Imagens sem texto ou logo. Acrescente suas legendas para contextualizar cada publicação.</p><div class="steps"><article><b>1. Escolha</b><p>Confira a coleção e selecione seu pacote.</p></article><article><b>2. Confirme</b><p>Escolha e-mail ou WhatsApp para receber e faça o Pix.</p></article><article><b>3. Receba</b><p>Após a confirmação do pagamento, receba o link das imagens por e-mail ou WhatsApp, conforme sua escolha.</p></article></div></div></section>
-<section id="faq" class="wrap section faq"><p class="eyebrow">DÚVIDAS FREQUENTES</p><h2>Antes de escolher.</h2><details><summary>As imagens têm meu nome ou logo?</summary><p>Você recebe imagens prontas, sem personalização, textos ou logos. Pode publicá-las com suas próprias legendas.</p></details><details><summary>Como funciona o pagamento?</summary><p>A compra é avulsa, por pacote. Após registrar o pedido, você verá o QR Code e o Pix copia e cola do pacote. A confirmação do pagamento é feita manualmente.</p></details><details><summary>Quando recebo as imagens?</summary><p>As coleções disponíveis são entregues após a confirmação do pagamento. Para nichos fora do catálogo, o prazo será apresentado antes do pagamento.</p></details><details><summary>E se meu nicho não estiver no catálogo?</summary><p>Selecione “Nicho fora do catálogo” e informe categoria, segmento e temas. Esses dados acompanham seu pedido.</p></details><details><summary>Qual é o formato? Inclui legendas?</summary><p>Imagens verticais em 1080 × 1350 pixels, JPG ou PNG. Esta versão oferece imagens, e você acrescenta suas legendas.</p></details></section></main>
-<footer><div class="wrap"><a class="brand" href="#">pengyn<span>studio</span></a><p>Imagens para dar direção ao seu conteúdo.</p><a href="legal/catalog-terms.html">Termos da compra</a> · <a href="legal/catalog-privacy.html">Privacidade</a></div></footer></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Pengyn Studio — campanhas para negócios locais</title>
+  <meta name="description" content="Campanhas de conteúdo para hamburguerias e negócios de alimentação. Estratégia, textos e imagens em uma entrega organizada.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="catalog.css?v=campaign-1">
+  <script defer src="campaign.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Pengyn Studio, início">pengyn<span>studio</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#campanhas">Campanhas</a>
+        <a href="#entrega">O que você recebe</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="button button-small" data-campaign-cta href="mailto:register.alexandre@gmail.com?subject=Quero%20conhecer%20o%20piloto%20Pengyn">Conhecer o piloto <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> CAMPANHAS PARA NEGÓCIOS DE ALIMENTAÇÃO</p>
+        <h1>Seu produto merece mais do que uma foto no feed.</h1>
+        <p class="hero-lead">Transforme produtos, ofertas e novidades em campanhas de conteúdo com estratégia, textos e imagens pensados para o seu negócio.</p>
+        <div class="hero-actions">
+          <a class="button" href="#campanhas">Conhecer as campanhas <span aria-hidden="true">↓</span></a>
+          <a class="text-link" data-campaign-cta href="mailto:register.alexandre@gmail.com?subject=Quero%20conhecer%20o%20piloto%20Pengyn">Quero participar do piloto <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="note-mark" aria-hidden="true">✳</span>
+          <p>Para hamburguerias, delivery e pequenos negócios que querem divulgar melhor — sem começar do zero a cada post.</p>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-photo">
+          <img src="images/hamburgueria.jpg" alt="Imagem de campanha gastronômica com hambúrguer artesanal" fetchpriority="high">
+          <div class="photo-label"><span>EXEMPLO VISUAL</span><b>Produto protagonista</b></div>
+        </div>
+        <div class="campaign-stamp">
+          <span class="stamp-top">PENGYN CAMPAIGNS</span>
+          <strong>Uma ideia.<br>Uma campanha.</strong>
+          <span class="stamp-bottom">ESTRATÉGIA · TEXTO · IMAGEM</span>
+        </div>
+        <div class="hero-index"><span>01</span><span>FOOD / LOCAL BUSINESS</span></div>
+      </div>
+    </section>
+
+    <section class="proof-strip">
+      <div class="wrap proof-inner">
+        <p>Conteúdo pensado para a rotina de quem vende todos os dias.</p>
+        <div><span>01</span> Produtos</div>
+        <div><span>02</span> Ofertas</div>
+        <div><span>03</span> Novidades</div>
+        <div><span>04</span> Marca</div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="campanhas">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CAMPANHAS COM INTENÇÃO</p>
+          <h2>O que você precisa divulgar hoje?</h2>
+        </div>
+        <p class="section-intro">Cada campanha parte de um objetivo. A sequência de conteúdo acompanha a mensagem que seu negócio quer transmitir.</p>
+      </div>
+
+      <div class="campaign-explorer">
+        <div class="campaign-tabs" role="group" aria-label="Escolha um objetivo de campanha">
+          <button class="campaign-tab is-active" type="button" data-campaign="product" aria-pressed="true"><span>01</span> Destacar um produto</button>
+          <button class="campaign-tab" type="button" data-campaign="offer" aria-pressed="false"><span>02</span> Divulgar uma oferta</button>
+          <button class="campaign-tab" type="button" data-campaign="launch" aria-pressed="false"><span>03</span> Lançar uma novidade</button>
+        </div>
+        <div class="campaign-preview" aria-live="polite">
+          <div class="preview-copy">
+            <p class="eyebrow" id="campaign-kicker">CAMPANHA 01 / PRODUTO</p>
+            <h3 id="campaign-title">Faça seu produto ser o centro das atenções.</h3>
+            <p id="campaign-description">Uma sequência visual para apresentar o produto, valorizar seus detalhes e convidar o público a conhecer.</p>
+            <div class="preview-meta"><span id="campaign-count">6 peças de conteúdo</span><span>ESTRATÉGIA + CRIAÇÃO</span></div>
+          </div>
+          <div class="preview-sequence" id="campaign-sequence">
+            <article class="sequence-card sequence-feature"><span>01 / DESTAQUE</span><b>O produto<br>em primeiro plano</b></article>
+            <article class="sequence-card sequence-detail"><span>02 / DETALHE</span><b>O que faz<br>ser especial</b></article>
+            <article class="sequence-card sequence-context"><span>03 / CONTEXTO</span><b>Um motivo<br>para escolher</b></article>
+            <article class="sequence-card sequence-action"><span>04 / CONVITE</span><b>Peça pelo<br>WhatsApp</b></article>
+          </div>
+        </div>
+      </div>
+      <p class="section-footnote">Exemplos de estrutura. A campanha final é ajustada ao produto, às informações e à identidade de cada estabelecimento.</p>
+    </section>
+
+    <section class="section section-soft" id="entrega">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">UMA ENTREGA COMPLETA</p><h2>Não é só a arte.<br>É o conteúdo com direção.</h2></div>
+          <p class="section-intro">Você recebe os elementos organizados para entender a campanha, revisar a mensagem e publicar com mais clareza.</p>
+        </div>
+        <div class="deliverables">
+          <article class="deliverable deliverable-main">
+            <div class="deliverable-visual visual-strategy"><span class="visual-number">01</span><div class="visual-lines"><i></i><i></i><i></i></div><b>Uma ideia que<br>conduz a campanha.</b></div>
+            <div><span class="deliverable-number">01 — DIREÇÃO</span><h3>Estratégia da campanha</h3><p>Objetivo, mensagem principal e sequência de conteúdo alinhados ao que você quer divulgar.</p></div>
+          </article>
+          <article class="deliverable">
+            <div class="deliverable-visual visual-copy"><span class="visual-number">02</span><b>Uma boa mensagem<br>faz diferença.</b><small>LEGENDA · CTA · TOM DE VOZ</small></div>
+            <div><span class="deliverable-number">02 — COMUNICAÇÃO</span><h3>Textos e legendas</h3><p>Chamadas, legendas e orientações para dar contexto às peças e convidar à ação.</p></div>
+          </article>
+          <article class="deliverable">
+            <div class="deliverable-visual visual-image"><img src="images/hamburgueria.jpg" alt="" loading="lazy"><span>03 / DIREÇÃO VISUAL</span></div>
+            <div><span class="deliverable-number">03 — CRIAÇÃO</span><h3>Imagens para publicar</h3><p>Peças visuais com uma linguagem consistente e referências alinhadas à identidade do negócio.</p></div>
+          </article>
+          <article class="deliverable">
+            <div class="deliverable-visual visual-calendar"><div class="calendar-top">PLANO DE PUBLICAÇÃO</div><div class="calendar-days"><i>SEG</i><i>TER</i><i>QUA</i><i>QUI</i><i>SEX</i><i>SÁB</i><i>DOM</i></div><div class="calendar-blocks"><b>01</b><b>02</b><b>03</b><b>04</b></div></div>
+            <div><span class="deliverable-number">04 — ORGANIZAÇÃO</span><h3>Ordem sugerida de publicação</h3><p>Uma sequência simples para ajudar você a distribuir o conteúdo ao longo da campanha.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="processo">
+      <div class="section-heading">
+        <div><p class="eyebrow">SIMPLES DO COMEÇO AO FIM</p><h2>Você conhece o negócio.<br>A gente organiza a campanha.</h2></div>
+        <p class="section-intro">O processo começa com as informações que você já tem. Sem briefing complicado ou conhecimento técnico de marketing.</p>
+      </div>
+      <div class="process-grid">
+        <article><span>01</span><h3>Conte sobre seu negócio</h3><p>Informe o que deseja divulgar, compartilhe os detalhes do produto e envie referências visuais.</p></article>
+        <article><span>02</span><h3>Definimos a campanha</h3><p>Organizamos o objetivo, a mensagem, os formatos e a direção visual para sua divulgação.</p></article>
+        <article><span>03</span><h3>Revise e receba</h3><p>Você confere os materiais, solicita os ajustes previstos e recebe os arquivos organizados para publicar.</p></article>
+      </div>
+    </section>
+
+    <section class="pilot-section">
+      <div class="wrap pilot-inner">
+        <div>
+          <p class="eyebrow">PRIMEIRA TURMA · FOOD</p>
+          <h2>Vamos construir uma campanha para o seu negócio?</h2>
+          <p>O Pengyn está abrindo seu piloto para negócios de alimentação. Queremos conhecer sua operação, entender o que você precisa divulgar e validar o formato das entregas com estabelecimentos reais.</p>
+          <a class="button button-light" data-campaign-cta href="mailto:register.alexandre@gmail.com?subject=Quero%20participar%20do%20piloto%20Pengyn">Quero conversar sobre o piloto <span aria-hidden="true">↗</span></a>
+          <small>Sem compromisso de contratação. A participação e as condições são combinadas antes de qualquer pedido.</small>
+        </div>
+        <div class="pilot-aside"><span class="pilot-star">✳</span><b>FOOD<br>FIRST.</b><p>Um segmento de cada vez. Mais contexto, mais cuidado e campanhas que fazem sentido para quem está do outro lado do balcão.</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap faq" id="duvidas">
+      <div class="section-heading"><div><p class="eyebrow">ANTES DE COMEÇAR</p><h2>Dúvidas frequentes.</h2></div><p class="section-intro">Transparência sobre o que o Pengyn entrega — e sobre o que ainda não faz.</p></div>
+      <div class="faq-list">
+        <details><summary>O Pengyn publica diretamente no Instagram?</summary><p>Não. Nesta etapa, você recebe os materiais organizados para revisar e publicar na sua própria conta. Publicação automática não faz parte do piloto.</p></details>
+        <details><summary>Preciso enviar fotos dos meus produtos?</summary><p>Fotos reais ajudam a manter a campanha fiel ao que você vende. Quando forem utilizadas imagens geradas ou ilustrativas, isso será combinado com você. Não apresentamos cenas fictícias como registros reais do estabelecimento.</p></details>
+        <details><summary>As campanhas garantem mais vendas?</summary><p>Não. O Pengyn organiza a comunicação e a criação dos materiais. Resultados dependem de fatores como oferta, preço, atendimento, público, distribuição e operação do negócio.</p></details>
+        <details><summary>Posso pedir alterações?</summary><p>Sim. O escopo e a quantidade de ajustes são informados antes de iniciar cada trabalho. Mudanças de objetivo ou de briefing podem exigir uma nova combinação.</p></details>
+        <details><summary>O Pengyn atende outros segmentos?</summary><p>O primeiro piloto é dedicado a hamburguerias, delivery e pequenos negócios de alimentação. Outros segmentos serão avaliados depois da validação dessa primeira etapa.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div><a class="brand brand-footer" href="#">pengyn<span>studio</span></a><p>Campanhas de conteúdo para negócios locais.</p></div>
+      <div class="footer-contact"><span>FALE COM A GENTE</span><a href="mailto:register.alexandre@gmail.com">register.alexandre@gmail.com</a></div>
+      <div class="footer-legal"><a href="legal/catalog-terms.html">Condições do piloto</a><a href="legal/catalog-privacy.html">Privacidade</a></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2026 Pengyn Studio</span><span>Estratégia · Conteúdo · Criação</span></div>
+  </footer>
+</body>
+</html>

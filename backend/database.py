@@ -82,7 +82,7 @@ def record_checkout(order_data: dict, transaction_id: str) -> str:
             customer = Customer(email=client["email"], whatsapp=client["whatsapp"], instagram=client["instagram"])
             db.add(customer)
             db.flush()
-        brand = Brand(customer_id=customer.id, name=config["niche"], niche=config["niche"], instagram=client["instagram"])
+        brand = Brand(customer_id=customer.id, name=(config.get("brand_name") or config["niche"])[:200], niche=config["niche"], instagram=client["instagram"])
         db.add(brand)
         db.flush()
         campaign = Campaign(brand_id=brand.id, title=config["title"], style=config["style"], goal=config["goal"], titles=config["titles"], status="awaiting_payment")

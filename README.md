@@ -321,3 +321,15 @@ baixar a campanha completa. A navegação do briefing inclui retorno entre
 etapas, foco visível para teclado, progresso anunciado e FAQ com estado de
 expansão. As grades se ajustam para celular e tablet e há suporte à preferência
 de movimento reduzido.
+
+## M5 — criação guiada de campanhas
+
+A página pública agora conduz o cliente por cinco etapas: dados do negócio, objetivo e público, direção criativa, revisão da estratégia e contato/pagamento. O resumo estratégico é montado no navegador com base no objetivo selecionado; ele organiza os temas, mas não é apresentado como texto gerado por IA antes do checkout.
+
+No checkout, a interface envia para `POST /api/v1/checkout` o nome do negócio, segmento, objetivo, temas escolhidos, produto/serviço, público, cores, observações e dados de contato. O backend persiste o nome comercial separado do segmento e guarda os demais detalhes em `campaign_briefs`. Após a confirmação do pagamento, o worker usa esse briefing para gerar legendas e imagens, registra os assets e disponibiliza a entrega em `GET /api/v1/orders/{order_id}/delivery`. O ZIP continua disponível em `GET /api/v1/orders/{order_id}/download`.
+
+A página consulta `GET /` para distinguir pagamento real, demonstração e indisponibilidade. Em modo demo, o Pix é explicitamente identificado como fictício e só o botão de simulação libera a geração. Em modo live, a interface não oferece simulação e aguarda o webhook verificado do Mercado Pago.
+
+**Requisitos operacionais:** configure `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `OPENAI_API_KEY`, `DATABASE_URL`, storage persistente e um worker contínuo com a mesma configuração de banco e storage da API. Sem worker ativo, o pedido pode ficar na fila sem concluir a geração. Sem credenciais de IA válidas, a geração real não será concluída. Não use pagamento de demonstração para cobrar clientes.
+
+A interface mantém um token privado de acesso ao pedido na sessão do navegador e permite recuperar o acompanhamento por link. O cliente deve guardar esse link. O fluxo de campanha depende da API em `https://pengyn-studio-api.vercel.app`; em desenvolvimento local, a interface usa `http://127.0.0.1:8000`.

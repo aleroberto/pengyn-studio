@@ -83,9 +83,10 @@ const data=()=>({
 function setStep(index){
  currentStep=index;
  steps.forEach((step,i)=>step.hidden=i!==index);
- $("step-label").textContent=`ETAPA 0${index+1} DE 05`;
- $("progress-fill").style.width=`${((index+1)/5)*100}%`;
- document.querySelector(".progress-track").setAttribute("aria-valuenow",String(index+1));
+ const visualStep=index===0?1:index===3?2:3;
+ $("step-label").textContent=`PASSO 0${visualStep} DE 03`;
+ $("progress-fill").style.width=`${(visualStep/3)*100}%`;
+ document.querySelector(".progress-track").setAttribute("aria-valuenow",String(visualStep));
  if(index===3)renderStrategy();
  if(index===4)renderCheckoutSummary();
  steps[index].querySelector("h3")?.focus({preventScroll:true});
@@ -97,7 +98,7 @@ function validateStep(index){
   if(!d.brandName){$("brand-name").focus();return "Informe o nome do negócio.";}
   if(!d.niche){$("business-niche").focus();return "Selecione ou descreva o segmento.";}
   if(d.niche.length<2){$("custom-niche").focus();return "Descreva melhor o segmento.";}
-  if(!d.product){$("business-product").focus();return "Conte o que seu negócio oferece.";}
+
  }
  if(index===1&&!d.goal){return "Selecione o objetivo da campanha.";}
  if(index===4){
@@ -128,15 +129,16 @@ function renderStrategy(){
 }
 function renderCheckoutSummary(){
  const d=data(), box=$("checkout-summary");
- const left=document.createElement("span");left.textContent=`${d.brandName} · ${d.quantity} conteúdos · ${goalNames[d.goal]}`;
+ const left=document.createElement("span");left.textContent=`${d.brandName} · ${d.quantity} posts prontos`;
  const price=document.createElement("strong");price.textContent=prices[d.quantity];
  box.replaceChildren(left,price);
 }
+document.querySelectorAll('input[name="business-kind"]').forEach(input=>input.addEventListener("change",()=>{ $("business-niche").value=input.dataset.niche||"Serviços profissionais"; }));
 document.querySelectorAll("[data-next]").forEach(btn=>btn.addEventListener("click",()=>{
  const message=validateStep(currentStep);if(message){error(message);return;}
- error("");setStep(Math.min(currentStep+1,4));
+ error("");setStep(currentStep===0?3:4);
 }));
-document.querySelectorAll("[data-back]").forEach(btn=>btn.addEventListener("click",()=>{error("");setStep(Math.max(0,currentStep-1));}));
+document.querySelectorAll("[data-back]").forEach(btn=>btn.addEventListener("click",()=>{error("");setStep(currentStep===4?3:0);}));
 $("business-niche").addEventListener("change",()=>{
  const custom=$("business-niche").value==="Outro segmento";
  $("custom-niche-wrap").hidden=!custom;
@@ -198,14 +200,15 @@ function orderLink(){
 async function submitOrder(event){
  event.preventDefault();
  if(busy)return;
- for(let i=0;i<5;i++){const msg=validateStep(i);if(msg){setStep(i);error(msg);return;}}
+ for(const i of [0,4]){const msg=validateStep(i);if(msg){setStep(i);error(msg);return;}}
  if(paymentMode==="unavailable"){error("O pagamento está indisponível. Tente novamente mais tarde.");return;}
  const d=data(),items=strategyItems();
- const titles=items.map(x=>x[0]+" — "+d.product);
+ const product=d.product||("Produtos e serviços de "+d.niche.toLowerCase());
+ const titles=items.map(x=>x[0]+" — "+product);
  busy=true;$("create-order").disabled=true;error("Registrando briefing e preparando o Pix…");
  try{
   const result=await api("/api/v1/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-   config:{niche:d.niche,brand_name:d.brandName,style:d.style,title:d.brandName+" — "+goalNames[d.goal],goal:goalNames[d.goal],titles,product:d.product,audience:d.audience,colors:d.colors,notes:d.notes},
+   config:{niche:d.niche,brand_name:d.brandName,style:d.style,title:d.brandName+" — "+goalNames[d.goal],goal:goalNames[d.goal],titles,product,audience:d.audience,colors:d.colors,notes:d.notes},
    client:{instagram:d.instagram,whatsapp:d.whatsapp,email:d.email},
    purchase:{quantity:String(d.quantity),price:prices[d.quantity]}
   })});

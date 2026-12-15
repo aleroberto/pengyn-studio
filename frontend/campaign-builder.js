@@ -133,7 +133,7 @@ function renderCheckoutSummary(){
  const price=document.createElement("strong");price.textContent=prices[d.quantity];
  box.replaceChildren(left,price);
 }
-document.querySelectorAll('input[name="business-kind"]').forEach(input=>input.addEventListener("change",()=>{ $("business-niche").value=input.dataset.niche||"Serviços profissionais"; }));
+document.querySelectorAll('input[name="business-kind"]').forEach(input=>input.addEventListener("change",()=>{ $("business-niche").value=input.value; }));
 document.querySelectorAll("[data-next]").forEach(btn=>btn.addEventListener("click",()=>{
  const message=validateStep(currentStep);if(message){error(message);return;}
  error("");setStep(currentStep===0?3:4);

@@ -79,6 +79,7 @@ class ClientData(BaseModel):
 
 class PostConfig(BaseModel):
     niche: str = Field(min_length=2, max_length=100)
+    brand_name: str = Field(default="", max_length=200)
     style: str = Field(min_length=2, max_length=100)
     title: str = Field(min_length=2, max_length=200)
     product: str = Field(default="", max_length=120)
@@ -239,6 +240,7 @@ async def create_checkout(payload: CheckoutPayload):
         order = {
             "config": {
                 "niche": payload.config.niche,
+                "brand_name": payload.config.brand_name,
                 "style": payload.config.style,
                 "title": payload.config.title,
                 "goal": payload.config.goal,

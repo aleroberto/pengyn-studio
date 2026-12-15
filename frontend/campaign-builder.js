@@ -214,6 +214,7 @@ async function submitOrder(event){
  finally{busy=false;}
 }
 form.addEventListener("submit",submitOrder);
+$("copy-order-link").addEventListener("click",async()=>{if(!order?.id||!order?.token)return;try{await navigator.clipboard.writeText(orderLink());$("copy-order-link").textContent="Link copiado";}catch{$("pix-feedback").textContent="Não foi possível copiar o link neste navegador.";} });
 $("copy-pix").addEventListener("click",async()=>{
  const code=$("pix-code").value;if(!code)return;
  try{await navigator.clipboard.writeText(code);$("pix-feedback").textContent="Código Pix copiado.";}

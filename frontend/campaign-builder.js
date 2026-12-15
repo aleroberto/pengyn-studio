@@ -249,7 +249,6 @@ async function followOrder(){
    if(result.status==="ready"){renderDelivery(result.images||[]);return;}
    if(result.status==="failed")throw new Error(result.error||"A geração falhou. Entre em contato com o atendimento.");
    if(result.status==="payment_error")throw new Error("Ocorreu um problema ao criar o pagamento.");
-   if(result.status==="awaiting_payment")return;
    await new Promise(resolve=>setTimeout(resolve,4000));
   }
   $("order-progress-text").textContent="A campanha continua em processamento. Use Atualizar para consultar novamente.";

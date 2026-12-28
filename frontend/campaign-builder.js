@@ -117,8 +117,6 @@ function strategyItems(){
 }
 function renderStrategy(){
  const d=data();
- $("summary-goal").textContent=goalNames[d.goal]||"—";
- $("summary-style").textContent=d.style;
  $("summary-business").textContent=d.brandName+" · "+d.businessType;
  $("strategy-list").replaceChildren(...strategyItems().map((item,i)=>{
   const card=document.createElement("article");card.className="strategy-item";
@@ -300,5 +298,7 @@ async function restoreOrder(){
   followOrder();
  }catch(e){$("order-progress-text").textContent=e.message;}
 }
+const initialBusiness=form.querySelector('input[name="business-kind"]:checked');
+if(initialBusiness) $("business-niche").value=initialBusiness.dataset.niche||"Serviços profissionais";
 checkApi();setStep(0);restoreOrder();
 })();

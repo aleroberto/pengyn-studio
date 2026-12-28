@@ -68,7 +68,8 @@ const qtyIndexes={"3":[0,5,10],"6":[0,2,4,7,9,11],"12":[0,1,2,3,4,5,6,7,8,9,10,1
 let currentStep=0, paymentMode="unavailable", order=null, busy=false;
 const data=()=>({
  brandName:$("brand-name").value.trim(),
- niche:$("business-niche").value==="Outro segmento"?$("custom-niche").value.trim():$("business-niche").value,
+ businessType:form.querySelector('input[name="business-kind"]:checked')?.value||"Outro negócio",
+ niche:$("business-niche").value,
  product:$("business-product").value.trim(),
  goal:form.elements.goal.value,
  audience:$("target-audience").value.trim(),
@@ -100,12 +101,12 @@ function validateStep(index){
   if(d.niche.length<2){$("custom-niche").focus();return "Descreva melhor o segmento.";}
 
  }
- if(index===1&&!d.goal){return "Selecione o objetivo da campanha.";}
+ 
  if(index===4){
   if(!d.email||!/^\S+@\S+\.\S+$/.test(d.email)){$("client-email").focus();return "Informe um e-mail válido.";}
   const digits=d.whatsapp.replace(/\D/g,"");
   if(!/^\d{10,11}$/.test(digits)){$("client-whatsapp").focus();return "Informe um WhatsApp com DDD.";}
-  if(!d.instagram){$("client-instagram").focus();return "Informe o Instagram do negócio.";}
+  
   if(!$("accept-terms").checked){$("accept-terms").focus();return "Aceite os termos para continuar.";}
  }
  return "";
@@ -118,7 +119,7 @@ function renderStrategy(){
  const d=data();
  $("summary-goal").textContent=goalNames[d.goal]||"—";
  $("summary-style").textContent=d.style;
- $("summary-business").textContent=d.brandName+" · "+d.niche;
+ $("summary-business").textContent=d.brandName+" · "+d.businessType;
  $("strategy-list").replaceChildren(...strategyItems().map((item,i)=>{
   const card=document.createElement("article");card.className="strategy-item";
   const n=document.createElement("span");n.textContent=String(i+1).padStart(2,"0");
@@ -133,7 +134,7 @@ function renderCheckoutSummary(){
  const price=document.createElement("strong");price.textContent=prices[d.quantity];
  box.replaceChildren(left,price);
 }
-document.querySelectorAll('input[name="business-kind"]').forEach(input=>input.addEventListener("change",()=>{ $("business-niche").value=input.value; }));
+document.querySelectorAll('input[name="business-kind"]').forEach(input=>input.addEventListener("change",()=>{ $("business-niche").value=input.dataset.niche||"Serviços profissionais"; }));
 document.querySelectorAll("[data-next]").forEach(btn=>btn.addEventListener("click",()=>{
  const message=validateStep(currentStep);if(message){error(message);return;}
  error("");setStep(currentStep===0?3:4);
@@ -203,7 +204,7 @@ async function submitOrder(event){
  for(const i of [0,4]){const msg=validateStep(i);if(msg){setStep(i);error(msg);return;}}
  if(paymentMode==="unavailable"){error("O pagamento está indisponível. Tente novamente mais tarde.");return;}
  const d=data(),items=strategyItems();
- const product=d.product||("Produtos e serviços de "+d.niche.toLowerCase());
+ const product=d.product||d.businessType;
  const titles=items.map(x=>x[0]+" — "+product);
  busy=true;$("create-order").disabled=true;error("Registrando briefing e preparando o Pix…");
  try{
